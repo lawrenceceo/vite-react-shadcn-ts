@@ -19021,10 +19021,12 @@ const J1 = () => {
     const n = to();
     return (
       S.useEffect(() => {
-        console.error(
-          "404 Error: User attempted to access non-existent route:",
-          n.pathname
-        );
+        if (process.env.NODE_ENV === "development") {
+          console.error(
+            "404 Error: User attempted to access non-existent route:",
+            n.pathname
+          );
+        }
       }, [n.pathname]),
       g.jsx("div", {
         className: "flex min-h-screen items-center justify-center bg-muted",
@@ -19060,12 +19062,12 @@ const J1 = () => {
           g.jsx($1, {
             children: g.jsxs(L1, {
               children: [
-                g.jsx(qn, { path: "/vite-react-shadcn-ts", element: g.jsx(q1, {}) }),
-                g.jsx(qn, { path: "/vite-react-shadcn-ts/rooms", element: g.jsx(G1, {}) }),
-                g.jsx(qn, { path: "/vite-react-shadcn-ts/about", element: g.jsx(Y1, {}) }),
-                g.jsx(qn, { path: "/vite-react-shadcn-ts/gallery", element: g.jsx(X1, {}) }),
-                g.jsx(qn, { path: "/vite-react-shadcn-ts/services", element: g.jsx(Z1, {}) }),
-                g.jsx(qn, { path: "/vite-react-shadcn-ts/contact", element: g.jsx(fS, {}) }),
+                g.jsx(qn, { path: "/", element: g.jsx(q1, {}) }),
+                g.jsx(qn, { path: "/rooms", element: g.jsx(G1, {}) }),
+                g.jsx(qn, { path: "/about", element: g.jsx(Y1, {}) }),
+                g.jsx(qn, { path: "/gallery", element: g.jsx(X1, {}) }),
+                g.jsx(qn, { path: "/services", element: g.jsx(Z1, {}) }),
+                g.jsx(qn, { path: "/contact", element: g.jsx(fS, {}) }),
                 g.jsx(qn, { path: "*", element: g.jsx(pS, {}) }),
               ],
             }),
